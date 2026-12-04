@@ -1,0 +1,7 @@
+# Config mínima para o M0. O formato completo está em docs/spec.md.
+version: 1
+
+bans:
+  - id: no-ts-ignore
+    comment: "@ts-ignore|@ts-nocheck"
+    reason: Corrija o tipo. Supressões só por humanos, via baseline.

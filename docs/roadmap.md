@@ -3,15 +3,15 @@
 Cada marco deve terminar usável em um projeto real (Classical Press é o primeiro alvo).
 
 ## M0: esqueleto de pé
-- [ ] `archlint check` carrega `arch.yaml`, roda **uma** regra de ast-grep (ban de `@ts-ignore`)
-- [ ] saída `--format json` e `text`; exit codes 0/1/2
-- [ ] build com tsup, `npm link` funcionando
-- [ ] primeiro teste de integração sobre uma fixture
+- [x] `archlint check` carrega `arch.yaml`, roda **uma** regra de ast-grep (ban de `@ts-ignore`)
+- [x] saída `--format json` e `text`; exit codes 0/1/2
+- [x] build com tsup, `npm link` funcionando
+- [x] primeiro teste de integração sobre uma fixture
 
 ## M1: config de verdade
-- [ ] schema zod completo para `bans` (com `reason` obrigatório)
-- [ ] erros de config legíveis (exit 2)
-- [ ] `check` por padrão só em arquivos alterados; `--all`
+- [x] schema zod completo para `bans` (com `reason` obrigatório)
+- [x] erros de config legíveis (exit 2)
+- [x] `check` por padrão só em arquivos alterados; `--all`
 
 ## M2: arquitetura
 - [ ] engine depcruise: `layers` + `dependencies`

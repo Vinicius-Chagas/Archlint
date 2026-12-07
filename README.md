@@ -13,5 +13,6 @@ archlint baseline                                      # congela a dívida exist
 - Decisões: [docs/adr/](docs/adr/)
 - Roadmap: [docs/roadmap.md](docs/roadmap.md)
 
-Status: esqueleto. Nada implementado ainda.
-# Archlint
+Status: `check` funciona com `bans` (ast-grep), saída json/text e exit codes 0/1/2.
+`rules`, `baseline` e `hook` ainda não. Exemplo de config em
+[examples/arch.yaml](examples/arch.yaml).

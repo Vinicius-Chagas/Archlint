@@ -9,9 +9,8 @@ Leia `docs/spec.md` para o design completo e `docs/adr/` para as decisões já t
 
 ## Modo de trabalho (importante)
 
-- O Vinicius implementa; Claude **revisa**. Por padrão, não gere implementações completas
-  de comandos ou engines. Explique, aponte problemas, sugira abordagens e revise o código
-  escrito. Só gere código quando ele pedir explicitamente.
+- Claude implementa; o Vinicius **revisa**. Planeje antes de codar: apresente o desenho
+  e espere aprovação. Entregue em fatias pequenas e pare para revisão antes de commitar.
 - O projeto não é uma "software factory": nada de spawnar subagentes para construir
   partes inteiras em paralelo.
 - Commits pequenos e atômicos.

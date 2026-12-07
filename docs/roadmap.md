@@ -36,3 +36,12 @@ Cada marco deve terminar usável em um projeto real (Classical Press é o primei
 ## Depois
 - outras linguagens via adaptadores (import-linter, go-arch-lint)
 - `archlint init` que infere uma config inicial a partir da árvore atual
+
+## Harness do agente (fora do archlint)
+- [ ] hook que reforça "busca semântica primeiro" (cocoindex-code)
+  - PostToolUse `mcp__cocoindex-code__.*`: grava marcador `/tmp/cocoindex-used-<session_id>`
+  - PreToolUse `Grep|Glob|Bash` (no Bash, só se o comando tiver `grep`, `rg` ou `find`):
+    sem marcador, bloqueia com exit 2 e devolve a instrução ao agente
+  - bloqueia só a primeira tentativa por sessão: respeita a exceção "identificador exato"
+    e não trava o agente se o servidor do cocoindex estiver fora do ar
+  - opcional: UserPromptSubmit injetando um lembrete curto

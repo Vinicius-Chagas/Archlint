@@ -24,6 +24,14 @@ export interface Violation {
   reason: string;
 }
 
+export type Format = "json" | "text";
+
+export interface CheckResult {
+  /** Quantos arquivos foram checados */
+  files: number;
+  violations: Violation[];
+}
+
 export interface EngineInput<TConfig> {
   /** Raiz do projeto (onde está o arch.yaml) */
   root: string;

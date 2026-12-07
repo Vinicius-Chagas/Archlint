@@ -1,6 +1,10 @@
 #!/usr/bin/env node
 import { parseArgs } from "node:util";
-import { ExitCode } from "./types.js";
+import { check } from "./commands/check.js";
+import { UserError } from "./errors.js";
+import { ExitCode, type Format } from "./types.js";
+
+const FORMATS: readonly Format[] = ["json", "text"];
 
 const USAGE = `uso: archlint <comando> [opções]
 
@@ -16,24 +20,36 @@ opções:
   -h, --help           mostra esta ajuda`;
 
 async function main(): Promise<ExitCode> {
-  const { positionals, values } = parseArgs({
-    allowPositionals: true,
-    options: {
-      format: { type: "string", default: "text" },
-      all: { type: "boolean", default: false },
-      help: { type: "boolean", short: "h", default: false },
-    },
-  });
+  let parsed;
+  try {
+    parsed = parseArgs({
+      allowPositionals: true,
+      options: {
+        format: { type: "string", default: "text" },
+        all: { type: "boolean", default: false },
+        help: { type: "boolean", short: "h", default: false },
+      },
+    });
+  } catch (err) {
+    throw new UserError(`${err instanceof Error ? err.message : err}\n\n${USAGE}`);
+  }
+  const { positionals, values } = parsed;
 
-  const [command] = positionals;
+  const [command, ...args] = positionals;
 
   if (values.help || !command) {
     console.log(USAGE);
     return values.help ? ExitCode.Ok : ExitCode.Error;
   }
 
+  const format = values.format as Format;
+  if (!FORMATS.includes(format)) {
+    throw new UserError(`--format deve ser ${FORMATS.join(" ou ")}, recebido '${values.format}'`);
+  }
+
   switch (command) {
     case "check":
+      return check({ cwd: process.cwd(), paths: args, all: values.all, format });
     case "rules":
     case "baseline":
     case "hook":
@@ -51,7 +67,8 @@ main().then(
     process.exitCode = code;
   },
   (err: unknown) => {
-    console.error(err instanceof Error ? err.message : err);
+    // erro de uso/config: mensagem legível; erro interno: stack completo para depurar
+    console.error(err instanceof UserError ? `archlint: ${err.message}` : err);
     process.exitCode = ExitCode.Error;
   },
 );

@@ -1,0 +1,5 @@
+version: 1
+
+bans:
+  - id: no-ts-ignore
+    comment: "@ts-ignore"

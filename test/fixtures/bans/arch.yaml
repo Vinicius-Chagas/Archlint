@@ -1,0 +1,11 @@
+version: 1
+
+bans:
+  - id: no-ts-ignore
+    comment: "@ts-ignore|@ts-nocheck"
+    reason: Corrija o tipo. Supressões só por humanos, via baseline.
+  - id: no-internal-mocks
+    paths: ["**/*.test.ts"]
+    pattern: "jest.mock($PATH)"
+    where: { PATH: { regex: "^['\"]\\.\\.?/" } }
+    reason: Mock só em fronteiras externas. Use teste de integração.
